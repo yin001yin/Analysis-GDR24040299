@@ -1,0 +1,33 @@
+# =====================================================================
+# Monocle2 pseudotime analysis - configuration
+# All file paths are resolved relative to this file's directory.
+# =====================================================================
+
+# --- input data -------------------------------------------------------
+# REPLACE object with your own Seurat object (.Rda / .rds)
+object: demo_obj.Rda
+assay: RNA
+slot: counts
+
+# --- ordering genes ------------------------------------------------------
+# default : use VariableFeatures() of the Seurat object
+# Seurat  : re-run FindVariableFeatures(nfeatures)
+# monocle2: select genes by dispersion (dispersionTable)
+feature_method: default
+nfeatures: 1000
+
+# --- root state ----------------------------------------------------------
+# Optional: set the root state for orderCells (e.g. "1"); null = automatic
+root_state: null
+
+# --- analyses to run --------------------------------------------------------
+analyse:
+  - run_monocle        # build trajectory
+  - diff_pseudotime    # DE along pseudotime
+#  - diff_state         # DE between states
+#  - diff_branch        # DE between branches (BEAM, if a branch point exists)
+
+# --- DE thresholds / plots ---------------------------------------------------
+diff:
+  qval_threshold: 1.0E-6
+  top_genes: 20
